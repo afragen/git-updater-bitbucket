@@ -266,7 +266,7 @@ class Bitbucket_Server_API extends Bitbucket_API {
 		array_filter(
 			$response,
 			function ( $e ) use ( &$arr ) {
-				$arr['private']      = isset( $e->public ) ? ! $e->public : false;
+				$arr['private']      = isset( $e->public ) ? ! $e->public : null;
 				$arr['last_updated'] = '';
 				$arr['added']        = '';
 				$arr['watchers']     = 0;

@@ -308,7 +308,7 @@ class Bitbucket_API extends API implements API_Interface {
 		array_filter(
 			$response,
 			function ( $e ) use ( &$arr ) {
-				$arr['private']      = $e->is_private ?? false;
+				$arr['private']      = property_exists( $e, 'is_private' ) ? (bool) $e->is_private : null;
 				$arr['last_updated'] = $e->updated_on ?? '';
 				$arr['added']        = $e->created_on ?? '';
 				$arr['watchers']     = 0;
