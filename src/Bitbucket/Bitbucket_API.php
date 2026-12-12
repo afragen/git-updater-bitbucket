@@ -308,7 +308,7 @@ class Bitbucket_API extends API implements API_Interface {
 		array_filter(
 			$response,
 			function ( $e ) use ( &$arr ) {
-				$arr['private']      = $e->is_private ?? false;
+				$arr['private']      = property_exists( $e, 'is_private' ) ? (bool) $e->is_private : null;
 				$arr['last_updated'] = $e->updated_on ?? '';
 				$arr['added']        = $e->created_on ?? '';
 				$arr['watchers']     = 0;
@@ -677,14 +677,14 @@ class Bitbucket_API extends API implements API_Interface {
 			$install['download_link'] = "{$base}/{$install['git_updater_repo']}/get/{$install['git_updater_branch']}.zip";
 
 			if ( ! empty( $install['bitbucket_username'] ) && ! empty( $install['bitbucket_password'] ) ) {
-				$install['options'][ $install['repo'] ] = "{$install['bitbucket_username']}:{$install['bitbucket_password']}";
+				$install['options'][ (string) $install['repo'] ] = "{$install['bitbucket_username']}:{$install['bitbucket_password']}";
 			}
 
 			/*
 			* Add/Save access token if present.
 			*/
 			if ( ! empty( $install['bitbucket_access_token'] ) ) {
-				$install['options'][ $install['repo'] ] = $install['bitbucket_access_token'];
+				$install['options'][ (string) $install['repo'] ] = $install['bitbucket_access_token'];
 			}
 		}
 
