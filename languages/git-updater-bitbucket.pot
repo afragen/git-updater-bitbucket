@@ -2,100 +2,121 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: Git Updater - Bitbucket 2.5.2.2\n"
-"Report-Msgid-Bugs-To: https://github.com/afragen/git-updater-bitbucket/issues\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-27T16:04:20+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-22T19:56:56+00:00\n"
+"Project-Id-Version: Git Updater - Bitbucket 2.9.1.1\n"
+"Report-Msgid-Bugs-To: https://github.com/afragen/git-updater-bitbucket/issues\n"
 "X-Domain: git-updater-bitbucket\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: git-updater-bitbucket.php
+#: git-updater-bitbucket.php:13
 msgid "Git Updater - Bitbucket"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: git-updater-bitbucket.php
+#: git-updater-bitbucket.php:14
 msgid "https://github.com/afragen/git-updater-bitbucket"
 msgstr ""
 
 #. Description of the plugin
-#: git-updater-bitbucket.php
+#: git-updater-bitbucket.php:15
 msgid "Add Bitbucket and Bitbucket Server repositories to the Git Updater plugin."
 msgstr ""
 
 #. Author of the plugin
-#: git-updater-bitbucket.php
+#: git-updater-bitbucket.php:17
 msgid "Andy Fragen"
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_API.php:451
-#: src/Bitbucket/Bitbucket_API.php:483
-msgid "Bitbucket Pseudo-Token"
+#: src/Bitbucket/Bitbucket_API.php:461
+msgid "Bitbucket Token"
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_API.php:458
-#: src/Bitbucket/Bitbucket_Server_API.php:377
+#: src/Bitbucket/Bitbucket_API.php:468
+#: src/Bitbucket/Bitbucket_Server_API.php:420
 msgid "Atlassian Account Email"
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_API.php:470
+#: src/Bitbucket/Bitbucket_API.php:480
 msgid "Bitbucket API token"
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_API.php:501
+#: src/Bitbucket/Bitbucket_API.php:521
+msgid "Bitbucket OAuth"
+msgstr ""
+
+#: src/Bitbucket/Bitbucket_API.php:530
+msgid "Remove Token"
+msgstr ""
+
+#: src/Bitbucket/Bitbucket_API.php:540
+msgid "Bitbucket Access Token"
+msgstr ""
+
+#: src/Bitbucket/Bitbucket_API.php:553
 msgid "Bitbucket Private Repositories"
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_API.php:532
+#: src/Bitbucket/Bitbucket_API.php:584
 msgid "Bitbucket"
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_API.php:541
+#: src/Bitbucket/Bitbucket_API.php:593
 msgid "Enter `Atlassian account email:API token` if private repository. Don't forget the colon `:`."
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_API.php:548
-msgid "Enter your personal Atlassian account email and API token with MANAGE and READ scopes. It will automatically be converted to a pseudo-token."
+#: src/Bitbucket/Bitbucket_API.php:600
+msgid "Click the \"Connect Bitbucket\" button for an OAuth connection or enter your personal Atlassian account email and API token with MANAGE and READ scopes. It will automatically be converted to a pseudo-token."
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_API.php:561
+#: src/Bitbucket/Bitbucket_API.php:601
+msgid "Access tokens are stored in this site's options table. Database backups contain them in cleartext — handle backup files accordingly."
+msgstr ""
+
+#: src/Bitbucket/Bitbucket_API.php:614
 msgid "Atlassian account email"
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_API.php:568
+#: src/Bitbucket/Bitbucket_API.php:621
 msgid "Bitbucket API Token with scopes"
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_API.php:584
+#: src/Bitbucket/Bitbucket_API.php:637
 msgid "Enter Atlassian account email."
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_API.php:599
+#: src/Bitbucket/Bitbucket_API.php:652
 msgid "Enter Bitbucket API token with scopes."
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_Server_API.php:370
+#: src/Bitbucket/Bitbucket_Server_API.php:413
 msgid "Bitbucket Server Private Settings"
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_Server_API.php:389
+#: src/Bitbucket/Bitbucket_Server_API.php:432
 msgid "Bitbucket Server API Token"
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_Server_API.php:402
+#: src/Bitbucket/Bitbucket_Server_API.php:445
 msgid "Bitbucket Server Pseudo-Token"
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_Server_API.php:420
+#: src/Bitbucket/Bitbucket_Server_API.php:463
 msgid "Bitbucket Server Private Repositories"
 msgstr ""
 
-#: src/Bitbucket/Bitbucket_Server_API.php:451
+#: src/Bitbucket/Bitbucket_Server_API.php:494
 msgid "Bitbucket Server"
+msgstr ""
+
+#. translators: %s: hostname of the install source.
+#: src/Bootstrap.php:480
+#, php-format
+msgid "The install source %s is not an allowed host."
 msgstr ""
