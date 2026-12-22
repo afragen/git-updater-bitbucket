@@ -152,10 +152,12 @@ class Bitbucket_Server_API extends Bitbucket_API {
 		$target = false !== $branch_switch ? $branch_switch : $this->type->branch;
 
 		/*
-		 * If a branch has been given, use branch.
-		 * If branch is primary branch (default) and tags are used, use newest tag.
+		 * An explicit branch_switch (branch switch, rollback, REST update) always
+		 * targets the requested ref so it downloads the branch head/newest code,
+		 * even when the ref is the primary branch. Only the default update path
+		 * resolves a primary branch to the newest tag.
 		 */
-		if ( $this->type->primary_branch !== $target || empty( $tags ) ) {
+		if ( false !== $branch_switch || $this->type->primary_branch !== $target || empty( $tags ) ) {
 			$endpoint = add_query_arg( 'at', $target, $endpoint );
 		} else {
 			$endpoint = add_query_arg( 'at', $newest_tag, $endpoint );
@@ -204,7 +206,6 @@ class Bitbucket_Server_API extends Bitbucket_API {
 				);
 				break;
 			case 'tags':
-			case 'download_link':
 				/*
 				 * Add a prefix query argument to create a subdirectory with the same name
 				 * as the repo, e.g. 'my-repo' becomes 'my-repo/'
@@ -219,6 +220,14 @@ class Bitbucket_Server_API extends Bitbucket_API {
 				if ( ! empty( $git->type->tags ) ) {
 					$endpoint = urldecode( add_query_arg( 'at', $git->type->newest_tag, $endpoint ) );
 				}
+				break;
+			case 'download_link':
+				$defaults = [
+					'prefix' => $git->type->slug . '/',
+					'at'     => $git->type->branch,
+					'format' => 'zip',
+				];
+				$endpoint = add_query_arg( $defaults, $endpoint );
 				break;
 			default:
 				break;

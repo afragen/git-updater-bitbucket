@@ -1,4 +1,5 @@
 [unreleased]
+* fix explicit branch downloads targeting the cached `newest_tag` instead of the requested branch — `Bitbucket_API::construct_download_link()` and `Bitbucket_Server_API::construct_download_link()` now use an explicit `$branch_switch` target directly even when it is the primary branch, and the Bitbucket Server `download_link` endpoint no longer injects `newest_tag` into the archive query
 
 #### 2.9.1 / 2026-12-12
 * security: treat a missing privacy flag as unknown (`null`) rather than public, matching Git Updater's fail-closed privacy gate

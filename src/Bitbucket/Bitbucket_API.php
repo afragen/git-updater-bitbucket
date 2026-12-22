@@ -195,17 +195,19 @@ class Bitbucket_API extends API implements API_Interface {
 		}
 
 		/*
-		 * If a branch has been given, use branch.
-		 * If branch is primary branch (default) and tags are used, use newest tag.
+		 * An explicit branch_switch (branch switch, rollback, REST update) always
+		 * targets the requested ref so it downloads the branch head/newest code,
+		 * even when the ref is the primary branch. Only the default update path
+		 * resolves a primary branch to the newest tag.
 		 */
-		if ( $this->type->primary_branch !== $target || empty( $tags ) ) {
+		if ( false !== $branch_switch || $this->type->primary_branch !== $target || empty( $tags ) ) {
 			if ( ! empty( $this->type->enterprise_api ) ) {
 				$endpoint = add_query_arg( 'at', $target, $endpoint );
 			} else {
 				$endpoint .= $target . '.zip';
 			}
 		} elseif ( ! empty( $this->type->enterprise_api ) ) {
-				$endpoint = add_query_arg( 'at', $newest_tag, $endpoint );
+			$endpoint = add_query_arg( 'at', $newest_tag, $endpoint );
 		} else {
 			$endpoint .= $newest_tag . '.zip';
 		}
